@@ -1,0 +1,19 @@
+{
+  "name": "signalport-json-inspection-study",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline JSON inspection and a reproducible 32-case synthetic webhook study; not execution validation.",
+  "type": "commonjs",
+  "license": "MIT",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test",
+    "study": "node run-fixtures.cjs",
+    "inspect": "node inspect.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bkcode88/signalport-json-inspection-study.git"
+  },
+  "homepage": "https://signalportai.com/resources/research/json-syntax-and-execution/"
+}

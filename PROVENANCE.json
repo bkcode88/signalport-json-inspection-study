@@ -1,0 +1,16 @@
+{
+  "publisher": "Capital Catalyst Consulting LLC",
+  "product": "SignalPort AI",
+  "official_website": "https://signalportai.com/",
+  "study_article": "https://signalportai.com/resources/research/json-syntax-and-execution/",
+  "published_archive_url": "https://signalportai.com/site-assets/research/json-inspection-study.zip",
+  "published_archive_sha256": "3f8682d49a0af4b71b040dd9313e22dd1236453a6ec85df0a64ffe464b70dd84",
+  "study_snapshot_date": "2026-12-06 America/Vancouver",
+  "original_files": {
+    "README.txt": "a7c4e91e735bcb5739f7ddf442cee9761c99ac9d781a6c4ec1a8b36b82cf5e1e",
+    "run-fixtures.cjs": "2b584f11135782f247d907279a80fed116569239420aafb251511c1d1fdc55c1",
+    "webhook-validator.js": "5e375bd14eb318c3c54bf0a9f0d505bd9ffd83799e50555fbceebff29c4c0304",
+    "fixture-results.json": "17ff4d13872cd8783c8c2267daf05ecc02b47a61b771b84d83a2a92abf3abf03"
+  },
+  "scope": "Only these four already-public study files were copied. No private application, customer data, credentials, broker connections or order-execution code is included."
+}

@@ -1,0 +1,376 @@
+{
+  "created_date_local": "2026-12-06 America/Vancouver",
+  "method": "Fixed, purposively constructed fixture set. No random sample, customer data, deliveries, broker connections or orders.",
+  "utility_sha256": "5e375bd14eb318c3c54bf0a9f0d505bd9ffd83799e50555fbceebff29c4c0304",
+  "cases": 32,
+  "syntax_or_inspection_checked": 20,
+  "needs_review": 12,
+  "results": [
+    {
+      "group": "syntax",
+      "id": "trailing-comma",
+      "input": "{\"side\":\"buy\",}",
+      "valid": false,
+      "summary": "This is not valid JSON. Check quotation marks, commas and matching braces.",
+      "details": [
+        "Some receivers also accept documented text formats. A JSON syntax error does not evaluate those formats."
+      ]
+    },
+    {
+      "group": "syntax",
+      "id": "single-quotes",
+      "input": "{'side':'buy'}",
+      "valid": false,
+      "summary": "This is not valid JSON. Check quotation marks, commas and matching braces.",
+      "details": [
+        "Some receivers also accept documented text formats. A JSON syntax error does not evaluate those formats."
+      ]
+    },
+    {
+      "group": "syntax",
+      "id": "missing-brace",
+      "input": "{\"side\":\"buy\"",
+      "valid": false,
+      "summary": "This is not valid JSON. Check quotation marks, commas and matching braces.",
+      "details": [
+        "Some receivers also accept documented text formats. A JSON syntax error does not evaluate those formats."
+      ]
+    },
+    {
+      "group": "syntax",
+      "id": "unquoted-text",
+      "input": "buy EURUSD",
+      "valid": false,
+      "summary": "This is not valid JSON. Check quotation marks, commas and matching braces.",
+      "details": [
+        "Some receivers also accept documented text formats. A JSON syntax error does not evaluate those formats."
+      ]
+    },
+    {
+      "group": "json-shape",
+      "id": "array",
+      "input": "[]",
+      "valid": false,
+      "summary": "This is valid JSON, but this checker expects a JSON object.",
+      "details": [
+        "Use an object with named fields for this inspection. Check the selected receiver’s actual format requirements."
+      ]
+    },
+    {
+      "group": "json-shape",
+      "id": "string",
+      "input": "\"buy\"",
+      "valid": false,
+      "summary": "This is valid JSON, but this checker expects a JSON object.",
+      "details": [
+        "Use an object with named fields for this inspection. Check the selected receiver’s actual format requirements."
+      ]
+    },
+    {
+      "group": "json-shape",
+      "id": "null",
+      "input": "null",
+      "valid": false,
+      "summary": "This is valid JSON, but this checker expects a JSON object.",
+      "details": [
+        "Use an object with named fields for this inspection. Check the selected receiver’s actual format requirements."
+      ]
+    },
+    {
+      "group": "json-shape",
+      "id": "boolean",
+      "input": "true",
+      "valid": false,
+      "summary": "This is valid JSON, but this checker expects a JSON object.",
+      "details": [
+        "Use an object with named fields for this inspection. Check the selected receiver’s actual format requirements."
+      ]
+    },
+    {
+      "group": "credential-warning",
+      "id": "password",
+      "input": "{\"password\":\"SYNTHETIC_VALUE_ONLY\"}",
+      "valid": false,
+      "summary": "Remove credential-like fields or private webhook URLs from the example.",
+      "details": [
+        "Sensitive values are not repeated here. Use a scrubbed sample. This check cannot detect every kind of secret."
+      ]
+    },
+    {
+      "group": "credential-warning",
+      "id": "nested-api-key",
+      "input": "{\"message\":{\"api_key\":\"SYNTHETIC_VALUE_ONLY\"}}",
+      "valid": false,
+      "summary": "Remove credential-like fields or private webhook URLs from the example.",
+      "details": [
+        "Sensitive values are not repeated here. Use a scrubbed sample. This check cannot detect every kind of secret."
+      ]
+    },
+    {
+      "group": "credential-warning",
+      "id": "private-url",
+      "input": "{\"url\":\"https://example.invalid/hooks/SYNTHETIC_VALUE_ONLY\"}",
+      "valid": false,
+      "summary": "Remove credential-like fields or private webhook URLs from the example.",
+      "details": [
+        "Sensitive values are not repeated here. Use a scrubbed sample. This check cannot detect every kind of secret."
+      ]
+    },
+    {
+      "group": "credential-warning",
+      "id": "account-login",
+      "input": "{\"login\":\"SYNTHETIC_VALUE_ONLY\"}",
+      "valid": false,
+      "summary": "Remove credential-like fields or private webhook URLs from the example.",
+      "details": [
+        "Sensitive values are not repeated here. Use a scrubbed sample. This check cannot detect every kind of secret."
+      ]
+    },
+    {
+      "group": "templates",
+      "id": "ticker",
+      "input": "{\"symbol\":\"{{ticker}}\"}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "Template placeholders are present. Check their supported syntax and inspect the expanded values in an actual delivery.",
+        "No common direction field was found. This may be an informational event rather than an entry instruction.",
+        "An instrument-like field is present. Check the chart identity and exact broker mapping separately."
+      ]
+    },
+    {
+      "group": "templates",
+      "id": "bar-time",
+      "input": "{\"event\":\"inspect\",\"time\":\"{{time}}\"}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "Template placeholders are present. Check their supported syntax and inspect the expanded values in an actual delivery.",
+        "No common direction field was found. This may be an informational event rather than an entry instruction.",
+        "No common instrument field was found. Check the intended receiver’s source-identity requirements."
+      ]
+    },
+    {
+      "group": "templates",
+      "id": "numeric-price",
+      "input": "{\"entry\":\"{{close}}\"}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "Template placeholders are present. Check their supported syntax and inspect the expanded values in an actual delivery.",
+        "No common direction field was found. This may be an informational event rather than an entry instruction.",
+        "No common instrument field was found. Check the intended receiver’s source-identity requirements."
+      ]
+    },
+    {
+      "group": "templates",
+      "id": "direction-template",
+      "input": "{\"action\":\"{{strategy.order.action}}\",\"symbol\":\"{{ticker}}\"}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "Template placeholders are present. Check their supported syntax and inspect the expanded values in an actual delivery.",
+        "A direction-like field is present. Its value needs receiver-specific review.",
+        "An instrument-like field is present. Check the chart identity and exact broker mapping separately."
+      ]
+    },
+    {
+      "group": "object-inspection",
+      "id": "common-fields",
+      "input": "{\"side\":\"buy\",\"symbol\":\"EURUSD\",\"entry\":1.1,\"stop\":1.09}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "A common direction value is present; verify its meaning for the intended receiver.",
+        "An instrument-like field is present. Check the chart identity and exact broker mapping separately."
+      ]
+    },
+    {
+      "group": "object-inspection",
+      "id": "informational-event",
+      "input": "{\"event\":\"inspect\",\"chart_symbol\":\"EURUSD\"}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "No common direction field was found. This may be an informational event rather than an entry instruction.",
+        "An instrument-like field is present. Check the chart identity and exact broker mapping separately."
+      ]
+    },
+    {
+      "group": "object-inspection",
+      "id": "empty-object",
+      "input": "{}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "No common direction field was found. This may be an informational event rather than an entry instruction.",
+        "No common instrument field was found. Check the intended receiver’s source-identity requirements."
+      ]
+    },
+    {
+      "group": "object-inspection",
+      "id": "nested-fields",
+      "input": "{\"message\":{\"action\":\"sell\",\"symbol\":\"EURUSD\"}}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "A common direction value is present; verify its meaning for the intended receiver.",
+        "An instrument-like field is present. Check the chart identity and exact broker mapping separately."
+      ]
+    },
+    {
+      "group": "execution-not-established",
+      "id": "unknown-broker-symbol",
+      "input": "{\"side\":\"buy\",\"symbol\":\"NOT_A_REAL_BROKER_SYMBOL\"}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "A common direction value is present; verify its meaning for the intended receiver.",
+        "An instrument-like field is present. Check the chart identity and exact broker mapping separately."
+      ]
+    },
+    {
+      "group": "execution-not-established",
+      "id": "no-stop",
+      "input": "{\"side\":\"buy\",\"symbol\":\"EURUSD\"}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "A common direction value is present; verify its meaning for the intended receiver.",
+        "An instrument-like field is present. Check the chart identity and exact broker mapping separately."
+      ]
+    },
+    {
+      "group": "execution-not-established",
+      "id": "no-account-state",
+      "input": "{\"side\":\"buy\",\"symbol\":\"EURUSD\",\"entry\":1.1}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "A common direction value is present; verify its meaning for the intended receiver.",
+        "An instrument-like field is present. Check the chart identity and exact broker mapping separately."
+      ]
+    },
+    {
+      "group": "execution-not-established",
+      "id": "chart-symbol-not-mapping",
+      "input": "{\"side\":\"sell\",\"symbol\":\"OANDA:EURUSD\"}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "A common direction value is present; verify its meaning for the intended receiver.",
+        "An instrument-like field is present. Check the chart identity and exact broker mapping separately."
+      ]
+    },
+    {
+      "group": "numeric-review",
+      "id": "nonnumeric-price",
+      "input": "{\"entry\":\"not-a-number\"}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "No common direction field was found. This may be an informational event rather than an entry instruction.",
+        "No common instrument field was found. Check the intended receiver’s source-identity requirements.",
+        "Review the numeric value in the entry field."
+      ]
+    },
+    {
+      "group": "numeric-review",
+      "id": "null-stop",
+      "input": "{\"stop\":null}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "No common direction field was found. This may be an informational event rather than an entry instruction.",
+        "No common instrument field was found. Check the intended receiver’s source-identity requirements.",
+        "Review the numeric value in the stop field."
+      ]
+    },
+    {
+      "group": "numeric-review",
+      "id": "zero-distance",
+      "input": "{\"distance\":0}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "No common direction field was found. This may be an informational event rather than an entry instruction.",
+        "No common instrument field was found. Check the intended receiver’s source-identity requirements."
+      ]
+    },
+    {
+      "group": "numeric-review",
+      "id": "negative-risk",
+      "input": "{\"risk\":-1}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "No common direction field was found. This may be an informational event rather than an entry instruction.",
+        "No common instrument field was found. Check the intended receiver’s source-identity requirements."
+      ]
+    },
+    {
+      "group": "documented-limits",
+      "id": "deep-key",
+      "input": "{\"a\":{\"b\":{\"c\":{\"d\":{\"e\":{\"password\":\"SYNTHETIC_VALUE_ONLY\"}}}}}}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "No common direction field was found. This may be an informational event rather than an entry instruction.",
+        "No common instrument field was found. Check the intended receiver’s source-identity requirements."
+      ]
+    },
+    {
+      "group": "documented-limits",
+      "id": "array-key",
+      "input": "{\"items\":[{\"password\":\"SYNTHETIC_VALUE_ONLY\"}]}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "No common direction field was found. This may be an informational event rather than an entry instruction.",
+        "No common instrument field was found. Check the intended receiver’s source-identity requirements."
+      ]
+    },
+    {
+      "group": "documented-limits",
+      "id": "unfamiliar-key",
+      "input": "{\"custom_private_value\":\"SYNTHETIC_VALUE_ONLY\"}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "No common direction field was found. This may be an informational event rather than an entry instruction.",
+        "No common instrument field was found. Check the intended receiver’s source-identity requirements."
+      ]
+    },
+    {
+      "group": "documented-limits",
+      "id": "unfamiliar-url",
+      "input": "{\"url\":\"https://example.invalid/private/SYNTHETIC_VALUE_ONLY\"}",
+      "valid": true,
+      "summary": "Syntax checked. Review the message’s meaning and the remaining setup separately.",
+      "details": [
+        "JSON object syntax is valid. This does not establish delivery, supported semantics or broker readiness.",
+        "No common direction field was found. This may be an informational event rather than an entry instruction.",
+        "No common instrument field was found. Check the intended receiver’s source-identity requirements."
+      ]
+    }
+  ]
+}
