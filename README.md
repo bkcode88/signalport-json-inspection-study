@@ -10,6 +10,8 @@ The unchanged checker and study snapshot are already published with the [SignalP
 
 Use a currently supported Node.js LTS release, version 22 or newer. No package installation, API key or account is required.
 
+The [offline-check workflow](https://github.com/bkcode88/signalport-json-inspection-study/actions/workflows/checks.yml) runs the same tests on Node.js 22, 24 and 26 across Linux, Windows and macOS. Each job records its actual runtime and checks the original study hashes, exact fixture reproduction and CLI behavior. See the linked run for the current results. These checks establish the documented local inspection behavior; they do not test webhook delivery or broker execution.
+
 ```sh
 node --test
 node inspect.cjs --file examples/informational.json

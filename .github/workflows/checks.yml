@@ -4,15 +4,28 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
+    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        node: [22, 24, 26]
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
     steps:
       - name: Check out public source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Use the selected Node.js LTS release
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
       - name: Record runtime and run offline checks
+        env:
+          EXPECTED_NODE_MAJOR: ${{ matrix.node }}
         run: |
-          node --version
-          node -e "if (Number(process.versions.node.split('.')[0]) < 22) throw new Error('Node.js 22 or newer is required')"
+          node -e "if (Number(process.versions.node.split('.')[0]) !== Number(process.env.EXPECTED_NODE_MAJOR)) throw new Error('Unexpected Node.js major'); console.log(JSON.stringify({node:process.version,platform:process.platform,arch:process.arch}))"
           node --test
