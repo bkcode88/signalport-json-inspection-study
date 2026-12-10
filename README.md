@@ -92,7 +92,7 @@ Suggested citation: Capital Catalyst Consulting LLC, *SignalPort JSON inspection
 
 ## About the publisher
 
-[SignalPort AI](https://signalportai.com/) is operated by Capital Catalyst Consulting LLC. The service connects compatible TradingView alerts to MT5 using the trading plans and risk rules customers choose. This repository is a separate offline inspection utility and synthetic study; it has no connection to customer accounts, broker APIs or execution workers.
+[SignalPort AI](https://signalportai.com/) is operated by Capital Catalyst Consulting LLC. The service connects compatible TradingView alerts to an eligible MT4 or MT5 account using the trading plans and risk rules customers choose. Broker-server access, supported instruments and account permissions must be checked on a separate demo account before live use. This repository is a separate offline inspection utility and synthetic study; it has no connection to customer accounts, broker APIs or execution workers.
 
 Read the official [product/company facts](https://signalportai.com/about/), [current connection explanation](https://signalportai.com/security/), or use the [browser JSON inspector](https://signalportai.com/resources/webhook-validator/). Browser practice, modeled plan comparisons, broker-confirmed demo fills and live fills are different evidence.
 
